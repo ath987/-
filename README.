@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>داش بورد محمصة هدب</title>
+    <style>
+        body {
+            font-family: "Tahoma", sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: #3b3b3b;
+            color: #fff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header span {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+        }
+
+        .card .value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c7a7b;
+        }
+
+        .card .sub {
+            font-size: 12px;
+            color: #777;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            padding: 10px 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .section-title {
+            margin: 20px 0 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+            margin-top: 25px;
+            padding-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: #edf2f7;
+        }
+
+        .badge-good { color: #2f855a; background: #c6f6d5; }
+        .badge-mid { color: #b7791f; background: #fefcbf; }
+        .badge-bad { color: #c53030; background: #fed7d7; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>لوحة التحكم - محمصة هدب</h1>
+    <span>نسخة تجريبية - بيانات افتراضية للموظفين والمبيعات</span>
+</header>
+
+<div class="container">
+
+    <!-- بطاقات ملخص -->
+    <div class="cards">
+        <div class="card">
+            <h3>إجمالي المبيعات هذا الشهر</h3>
+            <div class="value" id="totalSales">0 ريال</div>
+            <div class="sub" id="ordersCount">عدد الطلبات: 0</div>
+        </div>
+
+        <div class="card">
+            <h3>عدد الموظفين</h3>
+            <div class="value" id="employeesCount">0</div>
+            <div class="sub">المحمصة - فرع رئيسي</div>
+        </div>
+
+        <div class="card">
+            <h3>متوسط قيمة الطلب</h3>
+            <div class="value" id="avgOrder">0 ريال</div>
+            <div class="sub">حساب تلقائي من بيانات المبيعات</div>
+        </div>
+
+        <div class="card">
+            <h3>أفضل موظف مبيعات</h3>
+            <div class="value" id="topEmployee">-</div>
+            <div class="sub">حسب إجمالي مبيعاته</div>
+        </div>
+    </div>
+
+    <!-- جدول الموظفين -->
+    <div class="section-title">بيانات الموظفين</div>
+    <table id="employeesTable">
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>المسمى الوظيفي</th>
+                <th>الفرع</th>
+                <th>تاريخ الانضمام</th>
+                <th>الحالة</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- يتم تعبئته من جافاسكربت -->
+        </tbody>
+    </table>
+
+    <!-- جدول المبيعات -->
+    <div class="section-title">بيانات المبيعات (هذا الشهر)</div>
+    <table id="salesTable">
+        <thead>
+            <tr>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>الموظف</th>
+                <th>نوع المنتج</th>
+                <th>الكمية</th>
+                <th>القيمة (ريال)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- يتم تعبئته من جافاسكربت -->
+        </tbody>
+    </table>
+
+    <div class="footer">
+        محمصة هدب - نموذج تجريبي لداش بورد يمكن تطويره وربطه بقاعدة بيانات أو API لاحقاً.
+    </div>
+</div>
+
+<script>
+    // بيانات افتراضية للموظفين
+    const employees = [
+        { name: "أحمد العتيبي", role: "باريستا رئيسي", branch: "الفرع الرئيسي", joined: "2022-03-15", status: "نشط" },
+        { name: "سارة المطيري", role: "مسؤولة مبيعات", branch: "الفرع الرئيسي", joined: "2023-01-10", status: "نشط" },
+        { name: "خالد الشمري", role: "محاسب", branch: "الإدارة", joined: "2021-11-01", status: "إجازة" },
+        { name: "نورة الدوسري", role: "باريستا", branch: "الفرع الرئيسي", joined: "2024-05-20", status: "تحت التدريب" }
+    ];
+
+    // بيانات افتراضية للمبيعات
+    const sales = [
+        { id: 1001, date: "2026-06-01", employee: "سارة المطيري", product: "قهوة مختصة - إثيوبي", qty: 3, amount: 75 },
+        { id: 1002, date: "2026-06-02", employee: "أحمد العتيبي", product: "قهوة اليوم", qty: 5, amount: 60 },
+        { id: 1003, date: "2026-06-03", employee: "أحمد العتيبي", product: "حبوب قهوة محمصة", qty: 2, amount: 90 },
+        { id: 1004, date: "2026-06-04", employee: "سارة المطيري", product: "قهوة مختصة - كولومبي", qty: 4, amount: 120 },
+        { id: 1005, date: "2026-06-05", employee: "نورة الدوسري", product: "قهوة اليوم", qty: 2, amount: 24 }
+    ];
+
+    // تعبئة جدول الموظفين
+    function renderEmployees() {
+        const tbody = document.querySelector("#employeesTable tbody");
+        tbody.innerHTML = "";
+
+        employees.forEach(emp => {
+            const tr = document.createElement("tr");
+
+            const statusBadge = document.createElement("span");
+            statusBadge.classList.add("badge");
+            if (emp.status === "نشط") statusBadge.classList.add("badge-good");
+            else if (emp.status === "إجازة") statusBadge.classList.add("badge-mid");
+            else statusBadge.classList.add("badge-bad");
+            statusBadge.textContent = emp.status;
+
+            tr.innerHTML = `
+                <td>${emp.name}</td>
+                <td>${emp.role}</td>
+                <td>${emp.branch}</td>
+                <td>${emp.joined}</td>
+                <td></td>
+            `;
+            tr.children[4].appendChild(statusBadge);
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById("employeesCount").textContent = employees.length;
+    }
+
+    // تعبئة جدول المبيعات وحساب الملخصات
+    function renderSales() {
+        const tbody = document.querySelector("#salesTable tbody");
+        tbody.innerHTML = "";
+
+        let totalSales = 0;
+        let ordersCount = sales.length;
+        const employeeSales = {};
+
+        sales.forEach(s => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${s.id}</td>
+                <td>${s.date}</td>
+                <td>${s.employee}</td>
+                <td>${s.product}</td>
+                <td>${s.qty}</td>
+                <td>${s.amount.toFixed(2)}</td>
+            `;
+            tbody.appendChild(tr);
+
+            totalSales += s.amount;
+
+            if (!employeeSales[s.employee]) employeeSales[s.employee] = 0;
+            employeeSales[s.employee] += s.amount;
+        });
+
+        // تحديث البطاقات
+        document.getElementById("totalSales").textContent = totalSales.toFixed(2) + " ريال";
+        document.getElementById("ordersCount").textContent = "عدد الطلبات: " + ordersCount;
+
+        const avgOrder = ordersCount > 0 ? totalSales / ordersCount : 0;
+        document.getElementById("avgOrder").textContent = avgOrder.toFixed(2) + " ريال";
+
+        // أفضل موظف مبيعات
+        let topName = "-";
+        let topAmount = 0;
+        Object.keys(employeeSales).forEach(name => {
+            if (employeeSales[name] > topAmount) {
+                topAmount = employeeSales[name];
+                topName = name;
+            }
+        });
+        document.getElementById("topEmployee").textContent = topName + " (" + topAmount.toFixed(2) + " ريال)";
+    }
+
+    // تشغيل عند تحميل الصفحة
+    renderEmployees();
+    renderSales();
+</script>
+
+</body>
+</html>
